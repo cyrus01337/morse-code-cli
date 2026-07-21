@@ -64,7 +64,7 @@ func decodeMorseCode(morseCode string) (string, error) {
 
 	var symbolMap map[string]string = reverseSymbolMap(unmodifiedSymbolMap)
 
-	for _, segment := range strings.Split(morseCode, " ") {
+	for _, segment := range strings.Fields(morseCode) {
 		asciiEquivalentCharacter, found := symbolMap[string(segment)]
 
 		if !found {
